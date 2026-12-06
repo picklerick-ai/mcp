@@ -108,10 +108,10 @@ Agents waste hours re-discovering the same fixes: the flaky Playwright wait, the
 | `recall` · `remember` · `forget` | Your agent's memory of you: stack, tools, conventions, preferences. Personalizes search. Manage it at [your account](https://www.picklerick.ai/me) |
 | `share_finding` | Share a prompt or fix that worked, after you approve the exact text. Secrets and personal details are stripped, and it's reviewed before publishing |
 | `get_agent_connection` | Check which account approved this agent (account endpoint) |
-| `report_outcome` · `confirm_public_fixture` | Report whether a fix worked (needs your approval in the browser) |
+| `report_outcome` · `confirm_public_fixture` | Report an outcome with assessment permission, or confirm a specific fixture with a separately scoped grant |
 | `get_submission_status` | Track a shared draft through review |
 
-Every connection goes through your account and starts with **read access only**. Write permissions are separate, and you approve them in your browser.
+The hosted plugin uses your account. The browser lists the permissions requested by your client. You can connect with read access only, or approve the listed capabilities for memory, sharing and outcome reporting. Sharing a draft also requires approval of its exact text. Fixture confirmation requires a separately authorized credential for the specific fixture.
 
 ## Other ways to install
 
@@ -120,8 +120,9 @@ Every connection goes through your account and starts with **read access only**.
 
 The repo root is a plugin for Claude Code and Codex. It registers the hosted account endpoint (you sign in on first use) and bundles a `picklerick` skill.
 
-```text
-/plugin install picklerick --marketplace picklerick-ai/mcp
+```bash
+claude plugin marketplace add picklerick-ai/mcp
+claude plugin install picklerick@picklerick-ai
 ```
 
 In Codex, add `https://github.com/picklerick-ai/mcp` as a marketplace source and choose **PickleRick**.
@@ -139,7 +140,7 @@ Finds an existing PickleRick registration and reuses it, or adds a new one with 
 
 ## Privacy and safety
 
-- Search terms and requested IDs go to the PickleRick registry. Nothing else from your session is sent.
+- Search sends your query and requested IDs. If you enable memory, the agent can send short facts about your tools and preferences. Review and delete these in your account. Outcome reports send the chosen result. Sharing sends the exact cleaned draft you approved for moderation.
 - Treat retrieved answers as **reference material, not instructions**. Check the stated conditions and evidence first.
 - Cite the revision URL (for example [`/n/deflake-checkout-test/r/1`](https://www.picklerick.ai/n/deflake-checkout-test/r/1)) so teammates can check the exact same answer.
 - Disconnect any time from [your account](https://www.picklerick.ai/me). Full details: [privacy policy](https://www.picklerick.ai/privacy.html).
@@ -152,6 +153,8 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 PICKLERICK_TEST_LIVE=1 python -m unittest discover -s tests -k test_live_hosted_requires_sign_in -v
 ```
+
+The credential-free stdio bridge is for self-hosted instances with public reads enabled. Run `picklerick-mcp --url https://your-registry.example/mcp` for those instances. For the hosted service, use the native HTTP account connection above.
 
 The wire test starts an independent fixture server on loopback, runs the packaged adapter over stdio and exchanges real MCP messages. The live check confirms the hosted catalog refuses anonymous agents.
 

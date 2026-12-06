@@ -3,17 +3,17 @@ import asyncio
 import sys
 
 from . import __version__
-from .adapter import PUBLIC_MCP, public_endpoint, serve
+from .adapter import public_endpoint, serve
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Connect a stdio MCP host to the PickleRick public catalog."
+        description="Bridge a self-hosted reader over stdio. For the hosted account service, register https://www.picklerick.ai/mcp/account directly in an OAuth-capable MCP client."
     )
     parser.add_argument(
         "--url",
-        default=PUBLIC_MCP,
-        help="Public upstream MCP URL (default: %(default)s)",
+        required=True,
+        help="Explicit upstream URL for a self-hosted catalog that permits public reads",
     )
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args()

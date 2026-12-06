@@ -157,6 +157,15 @@ class WireTests(unittest.IsolatedAsyncioTestCase):
                 json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}},
                 headers={"Accept": "application/json, text/event-stream"},
             )
+            account = await http.post(
+                PUBLIC_MCP + "/account",
+                json={"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+                headers={"Accept": "application/json, text/event-stream"},
+            )
+            metadata = await http.get("https://www.picklerick.ai/.well-known/oauth-protected-resource/mcp/account")
+        self.assertEqual(account.status_code, 401)
+        self.assertIn("/.well-known/oauth-protected-resource/mcp/account", account.headers["www-authenticate"])
+        self.assertEqual(metadata.json()["resource"], PUBLIC_MCP + "/account")
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response.json()["title"], "sign-in-required")
         self.assertIn("/mcp/account", response.json()["detail"])

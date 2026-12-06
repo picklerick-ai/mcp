@@ -1,10 +1,23 @@
 import json
 import unittest
+from pathlib import Path
+import tomllib
+
+from picklerick_mcp import __version__
 
 from picklerick_mcp.setup import ENDPOINT, matches_endpoint, pair
 
 
 class SetupTests(unittest.TestCase):
+    def test_release_and_native_endpoints_agree(self):
+        root = Path(__file__).resolve().parents[1]
+        project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
+        self.assertEqual(project["version"], __version__)
+        for file in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            self.assertEqual(json.loads((root / file).read_text())["version"], __version__)
+        for file in (".mcp.json", "mcp.json"):
+            self.assertEqual(json.loads((root / file).read_text())["mcpServers"]["picklerick"]["url"], ENDPOINT)
+
     def test_url_equivalence(self):
         self.assertTrue(matches_endpoint("HTTPS://WWW.PICKLERICK.AI:443/mcp/account/"))
         for url in [ENDPOINT + s for s in ["//", "?", "?foo", "#", "/alt"]]:

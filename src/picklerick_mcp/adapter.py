@@ -83,8 +83,8 @@ def make_server(remote: ClientSession) -> Server:
     return server
 
 
-async def serve(endpoint: str = PUBLIC_MCP) -> None:
-    # The upstream request uses this application's public reader identity.
+async def serve(endpoint: str) -> None:
+    # This deliberately credential-free bridge is for self-hosted public readers.
     # No browser session, account credentials or incoming host headers are forwarded.
     timeout = httpx.Timeout(40.0, connect=10.0)
     async with httpx.AsyncClient(timeout=timeout, follow_redirects=False) as http:

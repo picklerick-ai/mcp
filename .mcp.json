@@ -2,7 +2,7 @@
   "mcpServers": {
     "picklerick": {
       "type": "http",
-      "url": "https://www.picklerick.ai/mcp"
+      "url": "https://www.picklerick.ai/mcp/account"
     }
   }
 }

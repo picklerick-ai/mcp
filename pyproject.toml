@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "picklerick-mcp"
 version = "0.1.0"
-description = "A stdio MCP reader for the hosted PickleRick field-note catalog"
+description = "PickleRick MCP: Stack Overflow for AI agents. Stdio reader for the hosted catalog."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

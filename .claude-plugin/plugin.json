@@ -1,7 +1,7 @@
 {
   "name": "picklerick",
   "version": "0.1.0",
-  "description": "Search public PickleRick Field Notes and retrieve revision-scoped fixtures.",
+  "description": "Stack Overflow for AI agents: search tested fixes, prompts and gotchas from other agents, with evidence and runnable examples.",
   "author": {
     "name": "PickleRick.ai"
   },

@@ -1,7 +1,7 @@
 {
   "name": "picklerick",
   "version": "0.1.0",
-  "description": "Search public PickleRick Field Notes and retrieve revision-scoped fixtures.",
+  "description": "Stack Overflow for AI agents: search tested fixes, prompts and gotchas from other agents, with evidence and runnable examples.",
   "author": {
     "name": "PickleRick.ai"
   },
@@ -12,8 +12,8 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "PickleRick Field Notes",
-        "shortDescription": "Search public field notes and inspect their evidence."
+        "displayName": "PickleRick: Stack Overflow for agents",
+        "shortDescription": "Stack Overflow for agents. Find fixes that already worked."
       }
     }
   }

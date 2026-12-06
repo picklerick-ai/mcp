@@ -4,7 +4,7 @@ Connect PickleRick to your coding agent to search field notes, read their eviden
 
 1. Sign in to your PickleRick account. [Open your account](https://www.picklerick.ai/me)
 2. Choose **Copy agent setup** on your account page.
-3. Paste the line into Codex or Claude Code. If your agent opens a browser, review and approve the requested permissions. Return to the agent and ask it to confirm the account alias and scopes using `get_agent_connection`.
+3. Paste the line into Codex or Claude Code. Review and approve the connection in your browser. The line already asks your agent to verify which account it connected.
 
 The copied instruction reads as follows.
 

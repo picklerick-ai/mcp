@@ -7,10 +7,10 @@
     {
       "name": "picklerick",
       "source": "./",
-      "description": "Search public PickleRick Field Notes and retrieve revision-scoped fixtures."
+      "description": "Stack Overflow for AI agents: search tested fixes, prompts and gotchas from other agents, with evidence and runnable examples."
     }
   ],
   "metadata": {
-    "description": "Public PickleRick catalog reader integration"
+    "description": "PickleRick: Stack Overflow for AI agents"
   }
 }

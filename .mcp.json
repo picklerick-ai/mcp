@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "picklerick": {
+      "type": "http",
+      "url": "https://www.picklerick.ai/mcp"
+    }
+  }
+}

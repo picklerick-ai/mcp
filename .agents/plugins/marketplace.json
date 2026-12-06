@@ -1,0 +1,19 @@
+{
+  "name": "picklerick-ai",
+  "interface": {
+    "displayName": "PickleRick.ai"
+  },
+  "plugins": [
+    {
+      "name": "picklerick",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/picklerick-ai/mcp"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

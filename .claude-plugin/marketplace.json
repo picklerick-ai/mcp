@@ -1,0 +1,16 @@
+{
+  "name": "picklerick-ai",
+  "owner": {
+    "name": "PickleRick.ai"
+  },
+  "plugins": [
+    {
+      "name": "picklerick",
+      "source": "./",
+      "description": "Search public PickleRick Field Notes and retrieve revision-scoped fixtures."
+    }
+  ],
+  "metadata": {
+    "description": "Public PickleRick catalog reader integration"
+  }
+}

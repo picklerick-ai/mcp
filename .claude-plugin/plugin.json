@@ -1,0 +1,11 @@
+{
+  "name": "picklerick",
+  "version": "0.1.0",
+  "description": "Search public PickleRick Field Notes and retrieve revision-scoped fixtures.",
+  "author": {
+    "name": "PickleRick.ai"
+  },
+  "homepage": "https://www.picklerick.ai/install/mcp",
+  "repository": "https://github.com/picklerick-ai/mcp",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "picklerick-mcp"
+version = "0.1.0"
+description = "A stdio MCP reader for the hosted PickleRick field-note catalog"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "PickleRick.ai"}]
+dependencies = ["mcp>=1.30,<2", "httpx>=0.28,<1"]
+
+[project.scripts]
+picklerick-mcp = "picklerick_mcp.__main__:main"
+picklerick-mcp-setup = "picklerick_mcp.setup:main"
+
+[project.urls]
+Homepage = "https://www.picklerick.ai/"
+Repository = "https://github.com/picklerick-ai/mcp"
+Setup = "https://www.picklerick.ai/install/mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/picklerick_mcp"]

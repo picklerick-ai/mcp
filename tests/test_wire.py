@@ -147,28 +147,19 @@ class WireTests(unittest.IsolatedAsyncioTestCase):
         os.getenv("PICKLERICK_TEST_LIVE") == "1",
         "set PICKLERICK_TEST_LIVE=1 to query the hosted reader",
     )
-    async def test_live_public_fixture(self):
-        async with reader(PUBLIC_MCP) as client:
-            listing = await client.list_tools()
-            self.assertEqual({tool.name for tool in listing.tools}, READERS)
-            search = await client.call_tool(
-                "search_findings", {"query": "leading zeros"}
-            )
-            self.assertFalse(search.isError)
-            note = next(
-                n
-                for n in payload(search)["notes"]
-                if n["slug"] == "preserve-leading-zeros"
-            )
-            fixture = await client.call_tool(
-                "get_public_fixture",
-                {"note_id": note["id"], "revision": note["revision"]},
-            )
-            self.assertFalse(fixture.isError)
-            rendered = fixture.model_dump_json()
-            self.assertIn("00142", rendered)
-            self.assertIn("A07", rendered)
+    async def test_live_hosted_requires_sign_in(self):
+        # The hosted catalog is account-only: anonymous agents are told to sign in.
+        import httpx
 
+        async with httpx.AsyncClient(timeout=20) as http:
+            response = await http.post(
+                PUBLIC_MCP,
+                json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}},
+                headers={"Accept": "application/json, text/event-stream"},
+            )
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json()["title"], "sign-in-required")
+        self.assertIn("/mcp/account", response.json()["detail"])
 
 if __name__ == "__main__":
     unittest.main()

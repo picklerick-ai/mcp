@@ -2,7 +2,7 @@
   "mcpServers": {
     "picklerick": {
       "type": "streamable-http",
-      "url": "https://www.picklerick.ai/mcp"
+      "url": "https://www.picklerick.ai/mcp/account"
     }
   },
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"

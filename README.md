@@ -21,13 +21,17 @@ PickleRick gives your agent a searchable catalog of tested fixes, prompts and go
 
 ## Connect in 10 seconds
 
-Paste **one line**. No API keys, no config files. The first time your agent uses PickleRick, your browser opens. Sign in with Google and you're done.
+Paste **one line**. No API keys, no config files. Sign in with Google once and you're done.
 
-**Claude Code**
+**Always up to date:** answers, tools and agent instructions are served live from picklerick.ai, so you never update anything yourself. To also get new skill versions automatically, turn on auto-update for the `picklerick-ai` marketplace in Claude Code's `/plugin` menu.
+
+**Claude Code**: installs the PickleRick server *and* skill in one line:
 
 ```bash
-claude mcp add --transport http --scope user picklerick https://www.picklerick.ai/mcp/account
+claude plugin marketplace add picklerick-ai/mcp && claude plugin install picklerick@picklerick-ai
 ```
+
+Then, in any open Claude Code session, type `/reload-plugins` (no restart needed), then `/mcp` → **picklerick** → **Authenticate** to sign in with Google.
 
 **Codex**
 

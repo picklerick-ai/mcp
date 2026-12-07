@@ -49,6 +49,26 @@
     "repository": "github/awesome-copilot",
     "source_url": "https://github.com/github/awesome-copilot/blob/43a11657b19afaa96568f4736a14f80583b8f583/skills/api-breaking-change-detector/SKILL.md"
   },
+  "close-management": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "finance/LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 10278,
+        "sha256": "6c2df93bcd15eddf65017445fa44f3eb0b16a755711a5e0602d73ca595e73732",
+        "source": "finance/skills/close-management/SKILL.md"
+      }
+    },
+    "name": "close-management",
+    "note_id": "sequence-a-month-end-close",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/finance/skills/close-management/SKILL.md"
+  },
   "code-review": {
     "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
     "files": {
@@ -68,6 +88,46 @@
     "publisher": "Sentry",
     "repository": "getsentry/skills",
     "source_url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/code-review/SKILL.md"
+  },
+  "content-creation": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "marketing/LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 8830,
+        "sha256": "17f0bfd536502a91c760accaa1ae6c0c76c3812973571729664133e282c5dded",
+        "source": "marketing/skills/content-creation/SKILL.md"
+      }
+    },
+    "name": "content-creation",
+    "note_id": "adapt-one-offer-across-marketing-channels",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/marketing/skills/content-creation/SKILL.md"
+  },
+  "journal-entry-prep": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "finance/LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 7841,
+        "sha256": "122715fb18246c2f04d31a5f7c07584ecbfc5c0b46ee09b4c0f4557767d7351e",
+        "source": "finance/skills/journal-entry-prep/SKILL.md"
+      }
+    },
+    "name": "journal-entry-prep",
+    "note_id": "draft-a-balanced-accrual-workpaper",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/finance/skills/journal-entry-prep/SKILL.md"
   },
   "phoenix-evals": {
     "commit": "8c23050cc8655ede8a1eadc7f066403cebea3868",
@@ -258,6 +318,86 @@
     "publisher": "Prisma",
     "repository": "prisma/skills",
     "source_url": "https://github.com/prisma/skills/blob/8bc720f16102b3acce16e789c027f19b26492e87/prisma-cli/SKILL.md"
+  },
+  "process-optimization": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11607,
+        "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 1288,
+        "sha256": "14099838fdbfca24057e934fc22ed17f94629c5e9c9cec470f32e3063d0575f9",
+        "source": "operations/skills/process-optimization/SKILL.md"
+      }
+    },
+    "name": "process-optimization",
+    "note_id": "find-the-bottleneck-in-an-order-queue",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/operations/skills/process-optimization/SKILL.md"
+  },
+  "product-brainstorming": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "product-management/LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 15944,
+        "sha256": "53ee71b6863b277aba87002d8a5bb58bd2a4172d7cfeb2e282a0161958edc8e7",
+        "source": "product-management/skills/product-brainstorming/SKILL.md"
+      }
+    },
+    "name": "product-brainstorming",
+    "note_id": "turn-a-feature-request-into-an-experiment",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/product-management/skills/product-brainstorming/SKILL.md"
+  },
+  "reconciliation": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "finance/LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 8144,
+        "sha256": "aa17e90539f4d4d84130c910c7f527236bfaa71977c4c03493c8e8e515ddeea6",
+        "source": "finance/skills/reconciliation/SKILL.md"
+      }
+    },
+    "name": "reconciliation",
+    "note_id": "reconcile-an-intercompany-mismatch",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/finance/skills/reconciliation/SKILL.md"
+  },
+  "risk-assessment": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11607,
+        "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 1630,
+        "sha256": "82e29810a762c396a56f92bbd5c5afd252f7a07c6be69a246c28f7b82c4086d9",
+        "source": "operations/skills/risk-assessment/SKILL.md"
+      }
+    },
+    "name": "risk-assessment",
+    "note_id": "compare-two-disruption-scenarios",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/operations/skills/risk-assessment/SKILL.md"
   },
   "stripe-best-practices": {
     "commit": "6a71a48307fbae89b1b8dc414c2e040a9e633606",
@@ -503,5 +643,45 @@
     "publisher": "Supabase",
     "repository": "supabase/agent-skills",
     "source_url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md"
+  },
+  "user-research": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11607,
+        "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 1751,
+        "sha256": "fa18fc13d0f44aa869102962ef9466417ade726d659465195a40fbcf08cee156",
+        "source": "design/skills/user-research/SKILL.md"
+      }
+    },
+    "name": "user-research",
+    "note_id": "test-a-booking-flow-with-neutral-tasks",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/design/skills/user-research/SKILL.md"
+  },
+  "variance-analysis": {
+    "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "finance/LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 11232,
+        "sha256": "467db7de3fb118550d013409254e2d4a9f87385a661e154655bf3431919b0ba1",
+        "source": "finance/skills/variance-analysis/SKILL.md"
+      }
+    },
+    "name": "variance-analysis",
+    "note_id": "bridge-a-sales-revenue-variance",
+    "publisher": "Anthropic",
+    "repository": "anthropics/knowledge-work-plugins",
+    "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/finance/skills/variance-analysis/SKILL.md"
   }
 }

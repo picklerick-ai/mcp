@@ -1,0 +1,507 @@
+{
+  "agents-md": {
+    "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 10785,
+        "sha256": "96e78a9ce85795b117c8929887bdb78f88bf23f7b85a31f0872cde4dff7e92cd",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 3188,
+        "sha256": "8a91ada35068f43ef7ee03e38937863bac4f407878b06f0a4f1ddb4af24bec7e",
+        "source": "skills/agents-md/SKILL.md"
+      },
+      "SOURCES.md": {
+        "bytes": 4307,
+        "sha256": "14ac842801b7bc938dfbb9efee072fc4e9ab43b456e40f3235fee503544a0721",
+        "source": "skills/agents-md/SOURCES.md"
+      },
+      "SPEC.md": {
+        "bytes": 4160,
+        "sha256": "4f8cff992ca96fa4d369227051cd3f5aa8b34974c81bf814aa3a1cf18541e74a",
+        "source": "skills/agents-md/SPEC.md"
+      }
+    },
+    "name": "agents-md",
+    "note_id": "scope-agents-md-to-the-package",
+    "publisher": "Sentry",
+    "repository": "getsentry/skills",
+    "source_url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/agents-md/SKILL.md"
+  },
+  "api-breaking-change-detector": {
+    "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 1059,
+        "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 6741,
+        "sha256": "1fcd27dcb533c23baaeef7a70089a8095fa0cc21425457b9a653535034d71a80",
+        "source": "skills/api-breaking-change-detector/SKILL.md"
+      }
+    },
+    "name": "api-breaking-change-detector",
+    "note_id": "rename-an-api-field-safely",
+    "publisher": "GitHub Awesome Copilot community",
+    "repository": "github/awesome-copilot",
+    "source_url": "https://github.com/github/awesome-copilot/blob/43a11657b19afaa96568f4736a14f80583b8f583/skills/api-breaking-change-detector/SKILL.md"
+  },
+  "code-review": {
+    "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 10785,
+        "sha256": "96e78a9ce85795b117c8929887bdb78f88bf23f7b85a31f0872cde4dff7e92cd",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 2768,
+        "sha256": "ec5fc8855cb4648b4f2c79b608f8c8824a2da6a683330524c4d6283e4a3954c4",
+        "source": "skills/code-review/SKILL.md"
+      }
+    },
+    "name": "code-review",
+    "note_id": "review-a-pr-with-a-counterexample",
+    "publisher": "Sentry",
+    "repository": "getsentry/skills",
+    "source_url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/code-review/SKILL.md"
+  },
+  "phoenix-evals": {
+    "commit": "8c23050cc8655ede8a1eadc7f066403cebea3868",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 3794,
+        "sha256": "1c5916f5112e30e92f291002bb02cf4f4851c9d1dbdf3360f9f745b7de2d775f",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 7694,
+        "sha256": "55d44b10659ac505b8e0e139e9e638ec1aee48bfc5cd8562a9d509081a1ba237",
+        "source": "skills/phoenix-evals/SKILL.md"
+      },
+      "references/common-mistakes.md": {
+        "bytes": 3207,
+        "sha256": "4020da6ae27eb2ec1713f93ee5d51e2f384ad165d2ed3fab3fde99e95754b1c3",
+        "source": "skills/phoenix-evals/references/common-mistakes.md"
+      },
+      "references/evaluators-python.md": {
+        "bytes": 9213,
+        "sha256": "2e63d509ff41287276b742157f521be0391ef0996cff57efa6faa396f43889e1",
+        "source": "skills/phoenix-evals/references/evaluators-python.md"
+      },
+      "references/evaluators-typescript.md": {
+        "bytes": 3910,
+        "sha256": "f3a35bd57419032e182eb513ed2037dacb4d56fb615d4cb9ddc773f153c094e0",
+        "source": "skills/phoenix-evals/references/evaluators-typescript.md"
+      },
+      "references/judge-prompts.md": {
+        "bytes": 4846,
+        "sha256": "21d2c55250fd09e562de1c1c793cac172f32dccf696e40aa0dd40131de289701",
+        "source": "skills/phoenix-evals/references/judge-prompts.md"
+      },
+      "references/legacy-python.md": {
+        "bytes": 2804,
+        "sha256": "d511486a3c29d2c93fb62b5030e15a8180b057c1879fd6477c43e81f30cc26a2",
+        "source": "skills/phoenix-evals/references/legacy-python.md"
+      },
+      "references/pre-built.md": {
+        "bytes": 9012,
+        "sha256": "de6e1c946a32d93097918ba702dd09fb0cbf74b9bb1af53be85553b22b68edf5",
+        "source": "skills/phoenix-evals/references/pre-built.md"
+      },
+      "references/rag.md": {
+        "bytes": 4937,
+        "sha256": "aa0c3e5d103f0f200d8aee9d8be1a6c35fa1335abb1422596af7b642dd410c94",
+        "source": "skills/phoenix-evals/references/rag.md"
+      },
+      "references/score-traces-python.md": {
+        "bytes": 9632,
+        "sha256": "8d9082a2c42f557a603778a275d12b971eab8b5241558455dff5122ea48720b5",
+        "source": "skills/phoenix-evals/references/score-traces-python.md"
+      },
+      "references/score-traces-typescript.md": {
+        "bytes": 4912,
+        "sha256": "fd824ceb8c907f69e22964d374184b78dd47c77df0cd4fec58233395b35226d6",
+        "source": "skills/phoenix-evals/references/score-traces-typescript.md"
+      },
+      "references/setup.md": {
+        "bytes": 4698,
+        "sha256": "6606d9b4ab042f6236ad7b2877fea77238fae791147eab6376434fa03bf59340",
+        "source": "skills/phoenix-evals/references/setup.md"
+      }
+    },
+    "name": "phoenix-evals",
+    "note_id": "catch-a-tool-routing-regression",
+    "publisher": "Arize AI",
+    "repository": "Arize-ai/phoenix",
+    "source_url": "https://github.com/Arize-ai/phoenix/blob/8c23050cc8655ede8a1eadc7f066403cebea3868/skills/phoenix-evals/SKILL.md"
+  },
+  "prisma-cli": {
+    "commit": "8bc720f16102b3acce16e789c027f19b26492e87",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 1063,
+        "sha256": "03b4d243884e832289d7306e3bcc725ce5095834cc91e0be2b46f178eaafd973",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 7841,
+        "sha256": "ad04e9a51c7338ebd1c823848808b90d4d38b2e4a55ffc49671e7d9477cec2dd",
+        "source": "prisma-cli/SKILL.md"
+      },
+      "references/agent-safety.md": {
+        "bytes": 1084,
+        "sha256": "66f06b408c2d4a7d0e950a4dd23565c0227f58acd80751f18d7dfbffc9685526",
+        "source": "prisma-cli/references/agent-safety.md"
+      },
+      "references/complete.md": {
+        "bytes": 652,
+        "sha256": "75c24fbd44500c356998d57215ebdf4ba593a5cb90c2df6fea8c688a4901a056",
+        "source": "prisma-cli/references/complete.md"
+      },
+      "references/db-execute.md": {
+        "bytes": 1836,
+        "sha256": "2cd76d47f204a71c635154400617bc94bf014e588e8ff506f2a095f9f6b0e253",
+        "source": "prisma-cli/references/db-execute.md"
+      },
+      "references/db-pull.md": {
+        "bytes": 3574,
+        "sha256": "3c446ef9f3e76ee471ab2384cde7998fdaff86b8efa42378ef8cc585deddedd9",
+        "source": "prisma-cli/references/db-pull.md"
+      },
+      "references/db-push.md": {
+        "bytes": 2990,
+        "sha256": "51d5b4afa8f79107e4e893c3de571d23645c8a4a012d78971cb16e316fb40db5",
+        "source": "prisma-cli/references/db-push.md"
+      },
+      "references/db-seed.md": {
+        "bytes": 3323,
+        "sha256": "c86060e141749e46a490b42f8bf6cb6f3abfb1394b71e72d1581b4735f0102bb",
+        "source": "prisma-cli/references/db-seed.md"
+      },
+      "references/debug.md": {
+        "bytes": 1062,
+        "sha256": "14f7d956ebd86b874f9bea051c07f828bab8ac1020cd440eb8ec89cf64dffdd6",
+        "source": "prisma-cli/references/debug.md"
+      },
+      "references/dev.md": {
+        "bytes": 2662,
+        "sha256": "dbb420492bbd8276ce21ce88cb080f05f9a6591dedbed3db0956e7f095710f96",
+        "source": "prisma-cli/references/dev.md"
+      },
+      "references/format.md": {
+        "bytes": 1061,
+        "sha256": "9943b440cf4d576b552e1732e296482d761e2c0ae1e7456b97630add2918a05f",
+        "source": "prisma-cli/references/format.md"
+      },
+      "references/generate.md": {
+        "bytes": 3508,
+        "sha256": "85c801290339e9ad1aa110cc9879abbfab31e998536c14ae8c810ab4cfdf6b9b",
+        "source": "prisma-cli/references/generate.md"
+      },
+      "references/init.md": {
+        "bytes": 3245,
+        "sha256": "edd87b6701170e55a62490418d0423104d0600af1ffd285d506ca68ae1549d7e",
+        "source": "prisma-cli/references/init.md"
+      },
+      "references/mcp.md": {
+        "bytes": 1236,
+        "sha256": "97e8339e7451bd62c5a0b69b3d4c04fbc46d3c2677be5a99577a3250aa55ef69",
+        "source": "prisma-cli/references/mcp.md"
+      },
+      "references/migrate-deploy.md": {
+        "bytes": 2636,
+        "sha256": "2d6d669383b0742ab2dc30c4aee1579856f908647ea8b5789a54c3c16ace713f",
+        "source": "prisma-cli/references/migrate-deploy.md"
+      },
+      "references/migrate-dev.md": {
+        "bytes": 3136,
+        "sha256": "804fe7e60e3b315376bf70293ef2fb0be46a250f6187fb3f19ed00a91dd28fb2",
+        "source": "prisma-cli/references/migrate-dev.md"
+      },
+      "references/migrate-diff.md": {
+        "bytes": 2088,
+        "sha256": "daf77c34fdac2d578c0de12d385468255878fd7f0b473473de8ee0e4cff0991c",
+        "source": "prisma-cli/references/migrate-diff.md"
+      },
+      "references/migrate-reset.md": {
+        "bytes": 1732,
+        "sha256": "ae05eff0b9ac4531af88a5e0d69bee81a1d9ffcd67d3fb49800d8491a8b93a24",
+        "source": "prisma-cli/references/migrate-reset.md"
+      },
+      "references/migrate-resolve.md": {
+        "bytes": 1671,
+        "sha256": "9fc77c20ce9954ee7dfc9a2b4dc0c0c53d0bb6212b0d4c10e8f3f22c3ab0e9e1",
+        "source": "prisma-cli/references/migrate-resolve.md"
+      },
+      "references/migrate-status.md": {
+        "bytes": 1520,
+        "sha256": "bacd09ee8be1957e66c1d56c07f4eca4a08533bed9c37994ffd00ec6c5a88730",
+        "source": "prisma-cli/references/migrate-status.md"
+      },
+      "references/studio.md": {
+        "bytes": 2668,
+        "sha256": "2354f79d63c0734e13170ae3e59b47da1d8f5a363ff2af2194cda2da0b5b39d2",
+        "source": "prisma-cli/references/studio.md"
+      },
+      "references/validate.md": {
+        "bytes": 883,
+        "sha256": "27d9262345daad8c07293927a524c11bb0b9bf9dd58cd94728c7c38c65e7726f",
+        "source": "prisma-cli/references/validate.md"
+      }
+    },
+    "name": "prisma-cli",
+    "note_id": "rehearse-a-restartable-backfill",
+    "publisher": "Prisma",
+    "repository": "prisma/skills",
+    "source_url": "https://github.com/prisma/skills/blob/8bc720f16102b3acce16e789c027f19b26492e87/prisma-cli/SKILL.md"
+  },
+  "stripe-best-practices": {
+    "commit": "6a71a48307fbae89b1b8dc414c2e040a9e633606",
+    "files": {
+      "LICENSE.upstream": {
+        "bytes": 1080,
+        "sha256": "04460ff88cf26c5801e062b9b2847bfebd3f08c1432f97dc0124edfbbb6d671b",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 6713,
+        "sha256": "a0e6381030507318e4e7d8063b22209e4a91f14beef7128d7c7247f283c6b773",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/SKILL.md"
+      },
+      "references/billing.md": {
+        "bytes": 10660,
+        "sha256": "f70be3bd4b29cce746d8cfcb037d722efd7ba29f6513f28979da6316766ad7e9",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/references/billing.md"
+      },
+      "references/connect.md": {
+        "bytes": 14097,
+        "sha256": "05b081c1272091e21aec92c1c7d09ac904d9b691e4a2210cab2a3b039ed4a6d6",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/references/connect.md"
+      },
+      "references/payments.md": {
+        "bytes": 9275,
+        "sha256": "5797b68695e6a542b17f92efd086dda970d64336ad910100c811e8415ef21586",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/references/payments.md"
+      },
+      "references/security.md": {
+        "bytes": 10056,
+        "sha256": "45d31cbb73b8eb0812c35354c56c6cf23440c5d5538db657268cb5873f76bec2",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/references/security.md"
+      },
+      "references/tax.md": {
+        "bytes": 27190,
+        "sha256": "4d2ef3ead58ffe571c9afb13d6ca8d6694bacf24d7704b25b07e1cf73646d2f9",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/references/tax.md"
+      },
+      "references/treasury.md": {
+        "bytes": 793,
+        "sha256": "ccd38ef29a654b2c59bde4d56e5537af6a89f10a7297ed0b87c3b9e9f2bb8ffa",
+        "source": "providers/agent-plugins/plugin/skills/stripe-best-practices/references/treasury.md"
+      }
+    },
+    "name": "stripe-best-practices",
+    "note_id": "deduplicate-webhook-deliveries",
+    "publisher": "Stripe",
+    "repository": "stripe/ai",
+    "source_url": "https://github.com/stripe/ai/blob/6a71a48307fbae89b1b8dc414c2e040a9e633606/providers/agent-plugins/plugin/skills/stripe-best-practices/SKILL.md"
+  },
+  "supabase-postgres-best-practices": {
+    "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+    "files": {
+      "CHANGELOG.md": {
+        "bytes": 5684,
+        "sha256": "751ad110037c85d400018c9894716a04fa46357ff55c22b1169b280752e19e88",
+        "source": "skills/supabase-postgres-best-practices/CHANGELOG.md"
+      },
+      "LICENSE.upstream": {
+        "bytes": 1065,
+        "sha256": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c",
+        "source": "LICENSE"
+      },
+      "SKILL.md": {
+        "bytes": 3231,
+        "sha256": "ad65e776f45e761bafc609d3f506c77c1032225aa65e0c4c02f241b8071e5855",
+        "source": "skills/supabase-postgres-best-practices/SKILL.md"
+      },
+      "references/_contributing.md": {
+        "bytes": 4113,
+        "sha256": "191e039e7d94764e6073410b513b559f9a594e0fdf0252a30c2a2986df2ab3bc",
+        "source": "skills/supabase-postgres-best-practices/references/_contributing.md"
+      },
+      "references/_sections.md": {
+        "bytes": 1682,
+        "sha256": "c9e992612b422c7122de0b7542ebc2450db283edaab08cfe86c6d657fcccccd5",
+        "source": "skills/supabase-postgres-best-practices/references/_sections.md"
+      },
+      "references/_template.md": {
+        "bytes": 1040,
+        "sha256": "6299954250f212caabe339d752c3e5313a8e07d1a182a4e4b425baee91df1bd2",
+        "source": "skills/supabase-postgres-best-practices/references/_template.md"
+      },
+      "references/advanced-full-text-search.md": {
+        "bytes": 1468,
+        "sha256": "40c2606bbb4c4dce31308f201b24cc7f58c7df05b1d9c6856fe2b888d3b7cf28",
+        "source": "skills/supabase-postgres-best-practices/references/advanced-full-text-search.md"
+      },
+      "references/advanced-jsonb-indexing.md": {
+        "bytes": 1444,
+        "sha256": "24cacf6a8bc35901dd566d24502ce8e57f810a5c196b897e61d52726e521d106",
+        "source": "skills/supabase-postgres-best-practices/references/advanced-jsonb-indexing.md"
+      },
+      "references/conn-idle-timeout.md": {
+        "bytes": 1282,
+        "sha256": "630588902c00fcec59a5988cc5d042f76dcf2c923a535abfd8c47dca205eaed5",
+        "source": "skills/supabase-postgres-best-practices/references/conn-idle-timeout.md"
+      },
+      "references/conn-limits.md": {
+        "bytes": 1325,
+        "sha256": "11b2a67a7c7679cbbc5d807bbb17e69c98484a581d0c8b929c03408f412b81b2",
+        "source": "skills/supabase-postgres-best-practices/references/conn-limits.md"
+      },
+      "references/conn-pooling.md": {
+        "bytes": 1382,
+        "sha256": "88cf086bf98ba865d2e9d0579974e1366b14157619d6a93e7da77be91084e4a5",
+        "source": "skills/supabase-postgres-best-practices/references/conn-pooling.md"
+      },
+      "references/conn-prepared-statements.md": {
+        "bytes": 1529,
+        "sha256": "174e9332fe3dda5c99b2b00159fb1915ae36c00bab3a7882c14e73e4344e946e",
+        "source": "skills/supabase-postgres-best-practices/references/conn-prepared-statements.md"
+      },
+      "references/data-batch-inserts.md": {
+        "bytes": 1287,
+        "sha256": "531933b82d6a622d0fae29e0ea80be6fe5d78655adf2804c271ea84a1930de37",
+        "source": "skills/supabase-postgres-best-practices/references/data-batch-inserts.md"
+      },
+      "references/data-n-plus-one.md": {
+        "bytes": 1361,
+        "sha256": "21a44905e5b16a42741892ec34bb1bfef124d049b140a76934a9acd0f46f5fc2",
+        "source": "skills/supabase-postgres-best-practices/references/data-n-plus-one.md"
+      },
+      "references/data-pagination.md": {
+        "bytes": 1358,
+        "sha256": "73c9fa10a3d439bedea0e11b640bd25bf30dd50f0d9006cf85baf7c3151543fa",
+        "source": "skills/supabase-postgres-best-practices/references/data-pagination.md"
+      },
+      "references/data-upsert.md": {
+        "bytes": 1390,
+        "sha256": "2612af83b20a2701dde30ef1f8d7efd26b7e9eef84717226b8f038a2d2150ff7",
+        "source": "skills/supabase-postgres-best-practices/references/data-upsert.md"
+      },
+      "references/lock-advisory.md": {
+        "bytes": 1531,
+        "sha256": "c88d259dbf81c3771438f59a165f7eab8acd09999dd370bdf807521c73f35aab",
+        "source": "skills/supabase-postgres-best-practices/references/lock-advisory.md"
+      },
+      "references/lock-deadlock-prevention.md": {
+        "bytes": 1855,
+        "sha256": "09aee46f51d7178c8e55fe056cd5a94a64ba2c122fe418e6900cd99f297b2347",
+        "source": "skills/supabase-postgres-best-practices/references/lock-deadlock-prevention.md"
+      },
+      "references/lock-short-transactions.md": {
+        "bytes": 1350,
+        "sha256": "5aa7f61095916986d39644b446cdbcd2bacca7ef698a3bb50b3f82dd60207602",
+        "source": "skills/supabase-postgres-best-practices/references/lock-short-transactions.md"
+      },
+      "references/lock-skip-locked.md": {
+        "bytes": 1353,
+        "sha256": "6c45077f430f29cd9cd8f448c94d578e827e7bd023fcdaf717a756acb116fa4b",
+        "source": "skills/supabase-postgres-best-practices/references/lock-skip-locked.md"
+      },
+      "references/monitor-explain-analyze.md": {
+        "bytes": 1441,
+        "sha256": "4cb67ffbf8e57f2e5b380b0beb4242528b513723ce314a2c2ffcf083bd4203d7",
+        "source": "skills/supabase-postgres-best-practices/references/monitor-explain-analyze.md"
+      },
+      "references/monitor-pg-stat-statements.md": {
+        "bytes": 1418,
+        "sha256": "89dca99d4e894fcbdcac136be7ad9fbc03d1342904f065c1b198dc9cf495f098",
+        "source": "skills/supabase-postgres-best-practices/references/monitor-pg-stat-statements.md"
+      },
+      "references/monitor-vacuum-analyze.md": {
+        "bytes": 1506,
+        "sha256": "2892272011710eb49b3f185ec12f15ce9ce4c365792c672f6e2a9c90da426a1a",
+        "source": "skills/supabase-postgres-best-practices/references/monitor-vacuum-analyze.md"
+      },
+      "references/query-composite-indexes.md": {
+        "bytes": 1454,
+        "sha256": "73e42424e671f0266e74fdb220db3196790f69fb43e2b19c7b9483eb4971b554",
+        "source": "skills/supabase-postgres-best-practices/references/query-composite-indexes.md"
+      },
+      "references/query-covering-indexes.md": {
+        "bytes": 1287,
+        "sha256": "daf2a7f0477fb7357b62b5fb5b185b1995a77a186347e45cb780e25e7a7589b6",
+        "source": "skills/supabase-postgres-best-practices/references/query-covering-indexes.md"
+      },
+      "references/query-index-types.md": {
+        "bytes": 1521,
+        "sha256": "472a74f22c2df203bd0154999b3a5a0187cca2ab3d9a3978e305bb7c32f1a282",
+        "source": "skills/supabase-postgres-best-practices/references/query-index-types.md"
+      },
+      "references/query-missing-indexes.md": {
+        "bytes": 1218,
+        "sha256": "91ad8b0ff4365704b4830a7f077c6f140f7140fd5d3ce5cd0b92b160cf9e25f1",
+        "source": "skills/supabase-postgres-best-practices/references/query-missing-indexes.md"
+      },
+      "references/query-partial-indexes.md": {
+        "bytes": 1347,
+        "sha256": "6448982bc8558c6555284958edc331b29239c6a0130e6b4501dd6d4da607a6dd",
+        "source": "skills/supabase-postgres-best-practices/references/query-partial-indexes.md"
+      },
+      "references/schema-constraints.md": {
+        "bytes": 1880,
+        "sha256": "90e8efda3e9e81095e642911ad4aae2809d160f29414338fa997253238f510f8",
+        "source": "skills/supabase-postgres-best-practices/references/schema-constraints.md"
+      },
+      "references/schema-data-types.md": {
+        "bytes": 1453,
+        "sha256": "e01b58c14c7f3f65d8ead580b9a4fcf70b83baaab0f9a5f83c569c9fd113e8c8",
+        "source": "skills/supabase-postgres-best-practices/references/schema-data-types.md"
+      },
+      "references/schema-foreign-key-indexes.md": {
+        "bytes": 1679,
+        "sha256": "7587713d12a65a212365459b3d39e4717d8a79e4073b10bd62f1054d8192c0dd",
+        "source": "skills/supabase-postgres-best-practices/references/schema-foreign-key-indexes.md"
+      },
+      "references/schema-lowercase-identifiers.md": {
+        "bytes": 1728,
+        "sha256": "4bc80f70865f2390872591f326c8a6be6456a0aeb5a7e5a2475d7cd9d43059ab",
+        "source": "skills/supabase-postgres-best-practices/references/schema-lowercase-identifiers.md"
+      },
+      "references/schema-partitioning.md": {
+        "bytes": 1548,
+        "sha256": "541e13fbeaf4bb1485c9059d4c9417dbdb766cf16f4237cd63a04ada7ec45b90",
+        "source": "skills/supabase-postgres-best-practices/references/schema-partitioning.md"
+      },
+      "references/schema-primary-keys.md": {
+        "bytes": 1821,
+        "sha256": "3c8beabef82066f9a0838b926da0885117fd2d9a263aaf84cb5ca9e5f0d400e9",
+        "source": "skills/supabase-postgres-best-practices/references/schema-primary-keys.md"
+      },
+      "references/security-privileges.md": {
+        "bytes": 1566,
+        "sha256": "095909274a4fb43df785d7144cf674eeb40284d2d45628f14af4108737b93663",
+        "source": "skills/supabase-postgres-best-practices/references/security-privileges.md"
+      },
+      "references/security-rls-basics.md": {
+        "bytes": 1372,
+        "sha256": "e04dd1a3a382aafdaaa73fe9f7976352acdde6e90c2a2470d281b94d4f44b096",
+        "source": "skills/supabase-postgres-best-practices/references/security-rls-basics.md"
+      },
+      "references/security-rls-performance.md": {
+        "bytes": 2103,
+        "sha256": "2e1faeca7d5746e246b1c78f9492fe2a9cfa41c4d7fa1e23c402d58fa18ea014",
+        "source": "skills/supabase-postgres-best-practices/references/security-rls-performance.md"
+      }
+    },
+    "name": "supabase-postgres-best-practices",
+    "note_id": "paginate-through-tied-timestamps",
+    "publisher": "Supabase",
+    "repository": "supabase/agent-skills",
+    "source_url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md"
+  }
+}

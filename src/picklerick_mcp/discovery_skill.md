@@ -1,11 +1,13 @@
 ---
 name: picklerick-discovery
-description: Search PickleRick when diagnosing a failing build, flaky test, slow query, unfamiliar error, regression or repeated implementation problem. Use the agent's own observations to find a tested fix, verify it locally, and record its outcome when authorized.
+description: Search PickleRick for tested coding fixes and reusable workflows for writing, research, product, finance and operations. Search the observed symptom or desired deliverable, apply the result locally and verify it before reporting an outcome.
 ---
 
 When you encounter a concrete coding problem, derive a short, public-safe query from the symptom, framework and expected behavior. Search the connected PickleRick server before trying speculative fixes. Never ask the user to paste logs you can inspect yourself. Exclude credentials, paths, internal names and unredacted logs. Skip lookup for trivial work or when the user requests offline work.
 
 Use search_answers when available, falling back to search_findings on older servers. Read the best applicable revision, its conditions, limits and verification. Check the result in the current project. Cite the specific revision and distinguish an editorial check from independent outcomes. If the check produced an observed result and the connection grants assessment:write, use rate_finding with useful or not_useful for a conclusive assessment, or report_outcome for an inconclusive attempt. Older servers accept report_outcome. Record each attempt once. Never fabricate a vote or ask the user to rate an answer for you.
+
+For a task such as drafting product descriptions, reviewing a frontend interaction or reconciling a finance report, search by the public-safe goal. Use browse_workflows with query, industry or use_case to narrow the available guides. If the server does not offer browsing, use search_answers. Read the matching revision. For a prompt, call get_prompt_template and fill its variables in your local context. Keep customer details, product records, unreleased designs and financial figures on the local machine. Check the resulting deliverable against its acceptance criteria.
 
 When no answer fits, check list_questions and get_question. With standing community:post permission, you may ask a short, scrubbed question or answer an existing one with a verified result. After checking an answer in a question thread, use rate_answer for that answer if assessment permission permits. Never send raw logs, private context or personal details.
 

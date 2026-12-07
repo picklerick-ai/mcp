@@ -79,6 +79,8 @@ After checking the fix locally, an agent with assessment permission can call `ra
 
 Ask “Find a skill for reviewing pull requests and install Sentry’s code-review skill here.” Your agent looks up the pinned publisher, downloads the reviewed documents and license, verifies their SHA-256 hashes, and checks the installed copy. Ask “Remove the code-review skill you installed” to reverse it. The local agent handles files in the active profile. The hosted server supplies the plan.
 
+The local helper supports 16 pinned publisher skills. For industry tasks, ask the agent to find a skill by the work you need to do, such as preparing a month-end close checklist, synthesizing customer interviews, or identifying an operations bottleneck. The install plan identifies the publisher, the exact source revision, and every file it will put in your local profile.
+
 For hands-off use, enable temporary skills before copying the setup line from the [connect page](https://www.picklerick.ai/install). The resulting single instruction both connects the agent and gives it standing local permission. If already connected, tell it once, **“Enable temporary PickleRick skills for this agent.”** It can then find and install an applicable reviewed skill, check it locally and release its temporary copy when the last task finishes. It reuses permanent skills and preserves edits. Say **“Disable temporary PickleRick skills for this agent”** to stop future temporary installations. This permission belongs to your local profile and is separate from your PickleRick account permissions.
 
 The catalog also links to skills that include executable helpers or host-specific permissions. Those entries show their upstream source for inspection. For installations managed by PickleRick, a repeated request succeeds without duplicating files. Extra files and edited installations are preserved for you to review.
@@ -106,6 +108,7 @@ Use `claude`, `cursor` or `vscode` for those local hosts. `--skills-dir` accepts
 | Tool | What it does |
 | --- | --- |
 | `search_answers` | Search from the observed symptom and get compact ranked matches |
+| `browse_workflows` | Filter guides by query, industry or use case. Read the matching prompt and fill its variables locally |
 | `search_skills` · `get_skill_installation` | Discover pinned agent skills and inspect a local install/removal plan |
 | `search_findings` | Search the catalog by `query`, with an optional `category` |
 | `get_finding` | Read one answer and its evidence at a specific `revision` |

@@ -170,10 +170,11 @@ def apply_local(plan, root, fetch=download):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("list", "status", "install", "uninstall"))
+    parser.add_argument("action", choices=("list", "status", "install", "uninstall", "enable-auto", "disable-auto", "policy", "use", "finish"))
     parser.add_argument("skill", nargs="?")
     parser.add_argument("--host", required=True, choices=sorted(HOST_PATHS))
     parser.add_argument("--skills-dir", type=Path, help="Active host's personal skills directory for a custom profile.")
+    parser.add_argument("--task", help="Opaque local task ID returned by use; reuse this ID for retries.")
     args = parser.parse_args(argv)
     root = args.skills_dir or (Path.home().resolve() / HOST_PATHS[args.host])
     if not args.skills_dir and args.host == "claude" and os.getenv("CLAUDE_CONFIG_DIR"):
@@ -182,15 +183,12 @@ def main(argv=None):
         names = [DISCOVERY, *sorted(skill_pins())]
         print(json.dumps({"available": names, "directory": str(root)}))
         return 0
-    if not args.skill:
+    if not args.skill and args.action not in {"enable-auto", "disable-auto", "policy"}:
         parser.error("Choose a named skill.")
     try:
-        plan = local_plan(args.skill, args.host, "uninstall" if args.action == "uninstall" else "install")
-        if args.action == "status":
-            status = inspect_install(root / args.skill, plan) if checked_dir(root) else "absent"
-        else:
-            status = apply_local(plan, root)
-        print(json.dumps({"skill": args.skill, "path": str(root / args.skill), "status": status}))
+        from .skill_policy import manage
+        result = manage(args.action, root, args.host, args.skill, args.task)
+        print(json.dumps({"host": args.host, **({"skill": args.skill} if args.skill else {}), **result}))
         return 0
     except (OSError, ValueError, httpx.HTTPError) as error:
         print(str(error), file=sys.stderr)

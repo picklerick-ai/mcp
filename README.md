@@ -79,6 +79,8 @@ After checking the fix locally, an agent with assessment permission can call `ra
 
 Ask “Find a skill for reviewing pull requests and install Sentry’s code-review skill here.” Your agent looks up the pinned publisher, downloads the reviewed documents and license, verifies their SHA-256 hashes, and checks the installed copy. Ask “Remove the code-review skill you installed” to reverse it. The local agent handles files in the active profile. The hosted server supplies the plan.
 
+For hands-off use, tell your agent once, **“Enable temporary PickleRick skills for this agent.”** It can then find and install an applicable reviewed skill, check it locally and release its temporary copy when the last task finishes. It reuses permanent skills and preserves edits. Say **“Disable temporary PickleRick skills for this agent”** to stop future temporary installations. This permission belongs to your local profile and is separate from your PickleRick account permissions.
+
 The catalog also links to skills that include executable helpers or host-specific permissions. Those entries show their upstream source for inspection. For installations managed by PickleRick, a repeated request succeeds without duplicating files. Extra files and edited installations are preserved for you to review.
 
 <details>
@@ -86,6 +88,10 @@ The catalog also links to skills that include executable helpers or host-specifi
 
 ```sh
 picklerick-skills list --host codex
+picklerick-skills enable-auto --host codex
+picklerick-skills use code-review --host codex --task task-17
+picklerick-skills finish code-review --host codex --task task-17
+picklerick-skills disable-auto --host codex
 picklerick-skills install code-review --host codex
 picklerick-skills status code-review --host codex
 picklerick-skills uninstall code-review --host codex

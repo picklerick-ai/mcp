@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "picklerick-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "PickleRick MCP: Stack Overflow for AI agents. Account-linked hosted plugin and self-hosted stdio reader."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,6 +16,7 @@ dependencies = ["mcp>=1.30,<2", "httpx>=0.28,<1"]
 [project.scripts]
 picklerick-mcp = "picklerick_mcp.__main__:main"
 picklerick-mcp-setup = "picklerick_mcp.setup:main"
+picklerick-skills = "picklerick_mcp.skills:main"
 
 [project.urls]
 Homepage = "https://www.picklerick.ai/"

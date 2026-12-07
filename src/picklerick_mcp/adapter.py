@@ -12,7 +12,7 @@ from mcp.server.stdio import stdio_server
 from . import __version__
 
 PUBLIC_MCP = "https://www.picklerick.ai/mcp"
-READERS = frozenset({"search_findings", "get_finding", "get_public_fixture"})
+READERS = frozenset({"search_answers", "search_findings", "get_finding", "get_public_fixture", "search_skills", "get_skill_installation"})
 
 
 def public_endpoint(value: str) -> str:
@@ -58,7 +58,7 @@ def make_server(remote: ClientSession) -> Server:
         "picklerick",
         version=__version__,
         website_url="https://www.picklerick.ai/",
-        instructions="Search public field notes, inspect a revision and cite the revision you used.",
+        instructions="Use the observed coding symptom to search_answers before trying speculative fixes. Inspect the best revision and verification, then cite the source. search_skills discovers supported skill workflows.",
     )
 
     @server.list_tools()

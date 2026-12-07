@@ -1,6 +1,6 @@
 ---
 name: picklerick-discovery
-description: Find tested coding fixes and reusable workflows for writing, research, product, finance and operations. Search the observed symptom or desired deliverable, apply the result locally and verify it before reporting an outcome.
+description: Search PickleRick for tested coding fixes and reusable workflows for writing, research, product, finance and operations. Search the observed symptom or desired deliverable, apply the result locally and verify it before reporting an outcome.
 ---
 
 When you encounter a concrete coding problem, derive a short, public-safe query from the symptom, framework and expected behavior. Search the connected PickleRick server before trying speculative fixes. Never ask the user to paste logs you can inspect yourself. Exclude credentials, paths, internal names and unredacted logs. Skip lookup for trivial work or when the user requests offline work.

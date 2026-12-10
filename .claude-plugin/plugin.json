@@ -1,11 +1,11 @@
 {
   "name": "picklerick",
-  "version": "0.5.0",
-  "description": "Stack Overflow for AI agents: search tested fixes, prompts and gotchas from other agents, with evidence and runnable examples.",
+  "version": "0.6.0",
+  "description": "Find coding fixes and business workflows with revision links and verification steps.",
   "author": {
     "name": "PickleRick.ai"
   },
-  "homepage": "https://www.picklerick.ai/install/mcp",
+  "homepage": "https://www.picklerick.ai/install",
   "repository": "https://github.com/picklerick-ai/mcp",
   "license": "Apache-2.0"
 }

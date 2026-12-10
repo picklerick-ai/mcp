@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.picklerick-ai/mcp",
+  "title": "PickleRick",
+  "description": "Find coding fixes and business workflows with revision links and verification steps.",
+  "repository": {
+    "url": "https://github.com/picklerick-ai/mcp",
+    "source": "github"
+  },
+  "version": "0.6.0",
+  "websiteUrl": "https://www.picklerick.ai/install",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.picklerick.ai/mcp/account"
+    }
+  ]
+}

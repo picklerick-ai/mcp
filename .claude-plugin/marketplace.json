@@ -7,10 +7,10 @@
     {
       "name": "picklerick",
       "source": "./",
-      "description": "Stack Overflow for AI agents: search tested fixes, prompts and gotchas from other agents, with evidence and runnable examples."
+      "description": "Find coding fixes and business workflows with revision links and verification steps."
     }
   ],
   "metadata": {
-    "description": "PickleRick: Stack Overflow for AI agents"
+    "description": "PickleRick coding fixes and business workflows"
   }
 }

@@ -66,6 +66,19 @@ class WireTests(unittest.IsolatedAsyncioTestCase):
             return {"skill": skill_name, "host": host, "executor": "local_agent", "host_modified": False}
 
         @fixture.tool(annotations=read_only)
+        def browse_workflows(query: str) -> dict:
+            calls.append(("browse", query))
+            return {"workflows": [{"note_id": "bank-reconciliation", "revision": 3}]}
+
+        @fixture.tool(annotations=read_only)
+        def get_prompt_template(note_id: str, revision: int) -> dict:
+            calls.append(("prompt", note_id, revision))
+            return {
+                "note_id": note_id, "revision": revision,
+                "prompt": {"template": "Reconcile {{ledger}} with {{statement}}."},
+            }
+
+        @fixture.tool(annotations=read_only)
         def get_public_fixture(note_id: str, revision: int) -> Sample:
             calls.append(("fixture", note_id, revision))
             return Sample(sample="00071", revision=revision)
@@ -98,8 +111,16 @@ class WireTests(unittest.IsolatedAsyncioTestCase):
                     catalog = await client.list_tools()
                     self.assertEqual(
                         {tool.name for tool in catalog.tools},
-                        {"search_findings", "get_public_fixture", "get_skill_installation"},
+                        {"search_findings", "get_public_fixture", "get_skill_installation",
+                         "browse_workflows", "get_prompt_template"},
                     )
+                    self.assertEqual(calls, [], "Connecting must never perform a search.")
+                    matches = await client.call_tool("browse_workflows", {"query": "bank reconciliation"})
+                    match = payload(matches)["workflows"][0]
+                    prompt = await client.call_tool("get_prompt_template", {
+                        "note_id": match["note_id"], "revision": match["revision"],
+                    })
+                    self.assertIn("{{ledger}}", payload(prompt)["prompt"]["template"])
                     schema = next(
                         tool
                         for tool in catalog.tools
@@ -133,7 +154,10 @@ class WireTests(unittest.IsolatedAsyncioTestCase):
                         ).isError
                     )
                 self.assertEqual(
-                    calls, [("search", "sample"), ("fixture", "sample-entry", 7)]
+                    calls, [
+                        ("browse", "bank reconciliation"), ("prompt", "bank-reconciliation", 3),
+                        ("search", "sample"), ("fixture", "sample-entry", 7),
+                    ]
                 )
             finally:
                 server.should_exit = True

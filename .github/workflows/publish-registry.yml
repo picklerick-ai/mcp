@@ -1,0 +1,36 @@
+name: Publish remote MCP listing
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency: picklerick-mcp-registry
+jobs:
+  publish:
+    if: github.repository == 'picklerick-ai/mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the tagged release and remote endpoint
+        run: |
+          set -euo pipefail
+          jq -e '.name == "io.github.picklerick-ai/mcp" and (.remotes | length == 1) and .remotes[0].url == "https://www.picklerick.ai/mcp/account" and .remotes[0].type == "streamable-http" and (.packages // [] | length == 0)' server.json
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' server.json)
+          test "$(git rev-parse "refs/tags/v$version^{commit}")" = "$GITHUB_SHA"
+          curl -fsS https://www.picklerick.ai/setup | jq -e '.server.url == "https://www.picklerick.ai/mcp/account"'
+      - name: Publish metadata using the repository identity
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  publisher.tar.gz" | sha256sum --check -
+          tar -xzf publisher.tar.gz mcp-publisher
+          cp "$GITHUB_WORKSPACE/server.json" .
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

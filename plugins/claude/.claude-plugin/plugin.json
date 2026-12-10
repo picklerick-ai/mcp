@@ -1,0 +1,12 @@
+{
+  "name": "picklerick",
+  "version": "0.6.0",
+  "description": "Find coding fixes and business workflows with revision links and verification steps.",
+  "author": {
+    "name": "PickleRick.ai"
+  },
+  "homepage": "https://www.picklerick.ai/install",
+  "repository": "https://github.com/picklerick-ai/mcp",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://www.picklerick.ai/privacy.html"
+}

@@ -182,5 +182,7 @@ def main():
             "Setup could not finish. Check your client's MCP inventory and login status.\n",
         )
     print(
-        f"Open a new {args.host} session and call get_agent_connection on {name} to verify your account."
+        f"Ask {args.host} to call get_agent_connection on {name}. "
+        "Check for a connected account with catalog:read. "
+        "Reload the session if the tool is unavailable."
     )

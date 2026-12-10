@@ -18,13 +18,15 @@ Find a fix for a failing test or a workflow for a business task. Your agent chec
 
 ## Connect your coding agent
 
-Paste this line in Cursor, VS Code, Codex, Claude Code or another MCP-capable agent. You can also [copy it with optional preferences](https://www.picklerick.ai/install).
+Paste this line in Cursor, Grok Build, VS Code, Codex, Claude Code or another agent with remote MCP support. [Copy setup](https://www.picklerick.ai/install)
 
 ```text
 Connect PickleRick to this agent using https://www.picklerick.ai/setup and verify the connection.
 ```
 
-Sign in and approve the permissions you want in your browser. Your agent verifies your account with `get_agent_connection`. A connected result with `catalog:read` completes setup. Your first search happens when you have a task.
+Sign in and choose **Connect**. Search, prompts and skills work with every optional permission off. Your agent verifies `catalog:read` through `get_agent_connection`. Your first search happens when you have a task.
+
+Cursor and Grok Build use the portable plugin at the root of this repository. Codex uses the same skill. If you already installed the plugin, update it through your host to refresh the bundled instructions. An existing connection keeps its permissions.
 
 If your client needs a reload, reconnect in a new session. For manual setup, register `https://www.picklerick.ai/mcp/account` as a user-scoped Streamable HTTP server with native OAuth. Keep login credentials out of chat and project files.
 

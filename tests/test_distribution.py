@@ -111,6 +111,26 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("get_agent_connection", setup)
         self.assertNotIn("search_answers", setup)
 
+    def test_portable_skill_routes_prompt_requests_without_a_memory_grant(self):
+        with TemporaryDirectory() as tmp, ZipFile(build(Path(tmp))) as archive:
+            skill = archive.read("skills/picklerick/SKILL.md").decode()
+            header, body = skill.removeprefix("---\n").split("\n---\n", 1)
+            self.assertIn("prompts, templates or industry workflows", header)
+            self.assertIn("does not name PickleRick", header)
+            routing = body.split("## Choose a relevant starting point")[1].split("##")[0]
+            for tool in ("browse_workflows", "get_prompt_template"):
+                self.assertIn(tool, routing)
+            self.assertNotIn("recall", routing)
+            self.assertIn("A catalog miss is not a request to access personal preferences", routing)
+            self.assertEqual(body.count("`recall`"), 1)
+            self.assertIn("`recall` only when the user explicitly asks", body)
+            self.assertIn("memory is already enabled", body)
+            self.assertIn("`rate_answer` for a checked thread answer only with both "
+                          "`assessment:write` and `community:post`", body)
+            config = json.loads(archive.read("mcp.json"))["mcpServers"]["picklerick"]
+            self.assertEqual(config, {"type": "streamable-http", "url": ENDPOINT})
+            self.assertEqual(json.loads(archive.read("plugin.json"))["version"], __version__)
+
     def test_portable_and_directory_packages_are_independent_and_reproducible(self):
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)

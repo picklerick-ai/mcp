@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
@@ -11,57 +12,87 @@ from picklerick_mcp import __version__
 from picklerick_mcp.setup import ENDPOINT
 from picklerick_mcp.skill_manifest import DISCOVERY, local_plan
 from scripts.package_marketplace import build
+from scripts.package_claude import build as claude_archive
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributionTests(unittest.TestCase):
-    def test_claude_marketplace_installs_only_the_connected_bundle(self):
-        entry, = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]
-        self.assertEqual(entry["source"], "./plugins/claude-code")
-        self.assertEqual(entry["name"], "picklerick")
-        directory = ROOT / entry["source"]
-        manifest = ".claude-plugin/plugin.json"
-        icon = ".claude-plugin/icon.png"
-        shared = {".mcp.json", "skills/picklerick/SKILL.md"}
-        files = {path.relative_to(directory).as_posix() for path in directory.rglob("*") if path.is_file()}
-        self.assertEqual(files, {manifest, icon, "README.md", "LICENSE", *shared})
-        for name in shared:
-            self.assertEqual((directory / name).read_bytes(), (ROOT / name).read_bytes())
-        expected = json.loads((ROOT / manifest).read_bytes())
-        expected["privacyPolicyUrl"] = "https://www.picklerick.ai/privacy.html"
-        self.assertEqual(json.loads((directory / manifest).read_bytes()), expected)
-        png = (directory / icon).read_bytes()
-        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual(png[12:16], b"IHDR")
-        self.assertEqual(int.from_bytes(png[16:20], "big"), 512)
-        self.assertEqual(int.from_bytes(png[20:24], "big"), 512)
-        self.assertLess(len(png), 2_000_000)
+    def test_claude_both_channels_use_the_same_live_catalog_and_workflows(self):
+        entry, = json.loads((ROOT / ".claude-plugin/marketplace.json").read_bytes())["plugins"]
+        self.assertEqual((entry["name"], entry["source"]), ("picklerick", "./plugins/claude-code"))
+        website = ROOT / "plugins/claude"
+        direct = ROOT / entry["source"]
+        common = {"connect", "find-fix", "workflows", "find-skill", "community"}
+        for base, local in [(website, set()), (direct, {"manage-skills"})]:
+            self.assertEqual({p.name for p in (base / "skills").iterdir()}, common | local)
+            self.assertEqual((ROOT / "LICENSE").read_bytes(), (base / "LICENSE").read_bytes())
+            self.assertEqual(json.loads((base / ".mcp.json").read_bytes()),
+                             {"mcpServers": {"picklerick": {"type": "http", "url": ENDPOINT}}})
+            plugin = json.loads((base / ".claude-plugin/plugin.json").read_bytes())
+            self.assertEqual(plugin["name"], entry["name"])
+            self.assertEqual(plugin["description"], entry["description"])
+            self.assertEqual(plugin["author"], {"name": "PickleRick"})
+            self.assertEqual(plugin["privacyPolicyUrl"], "https://www.picklerick.ai/privacy.html#hosted")
+            self.assertGreater(tuple(map(int, plugin["version"].split("."))), (0, 6, 2))
+            readme = (base / "README.md").read_text()
+            self.assertIn(ENDPOINT, readme)
+            self.assertIn(plugin["privacyPolicyUrl"], readme)
+            png = (base / ".claude-plugin/icon.png").read_bytes()
+            self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(png[12:16], b"IHDR")
+            self.assertEqual([int.from_bytes(png[i:i + 4], "big") for i in (16, 20)], [512, 512])
+            self.assertLess(len(png), 2_000_000)
+            for name in common | local:
+                path = Path("skills") / name / "SKILL.md"
+                body = (base / path).read_text()
+                header, text = body.removeprefix("---\n").split("\n---\n", 1)
+                self.assertEqual(header.splitlines()[0], f"name: {name}")
+                self.assertEqual(len(header.splitlines()), 2)
+                self.assertTrue(header.splitlines()[1].startswith("description: "))
+                self.assertNotIn("!`", text)
+                if name in common:
+                    self.assertEqual(body, (website / path).read_text())
+        self.assertEqual((website / ".claude-plugin/plugin.json").read_bytes(),
+                         (direct / ".claude-plugin/plugin.json").read_bytes())
 
-    def test_claude_directory_contains_only_bundled_guides(self):
-        root = ROOT / "plugins/claude"
-        guides = {"webhook-replay", "cursor-pagination", "stale-search"}
-        expected = {"README.md", "LICENSE", ".claude-plugin/plugin.json", ".claude-plugin/icon.png"}
-        expected.update(f"skills/{guide}/SKILL.md" for guide in guides)
-        paths = list(root.rglob("*"))
-        self.assertFalse(any(path.is_symlink() for path in paths))
-        self.assertEqual({path.relative_to(root).as_posix() for path in paths if path.is_file()}, expected)
-        manifest = json.loads((root / ".claude-plugin/plugin.json").read_text())
-        self.assertEqual(manifest["version"], "0.6.2")
-        self.assertEqual(set(manifest), {"name", "version", "description", "author", "license"})
-        self.assertEqual(manifest["author"], {"name": "PickleRick"})
-        self.assertNotRegex(json.dumps(manifest), r"(?i)https?://|[a-z0-9]+\.[a-z]{2,}\b")
-        self.assertEqual((root / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertGreaterEqual(len((root / "README.md").read_text().split()), 40)
-        for guide in guides:
-            body = (root / "skills" / guide / "SKILL.md").read_text()
-            header, text = body.removeprefix("---\n").split("\n---\n", 1)
-            self.assertEqual(header.splitlines()[0], f"name: {guide}")
-            self.assertEqual(len(header.splitlines()), 2)
-            self.assertTrue(header.splitlines()[1].startswith("description: "))
-            self.assertGreater(len(text.split()), 100)
-            self.assertNotRegex(body, r"(?i)https?://|!`|mcp__|get_skill_installation|\$ARGUMENTS")
+    def test_claude_archives_reproduce_and_reject_unexpected_capabilities(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for edition in ("claude", "claude-code"):
+                directory = Path("plugins") / edition
+                copytree(ROOT / directory, root / directory)
+                folder = root / directory
+                def package():
+                    return claude_archive(root / "dist", edition, root=root)
+                path = package()
+                first = path.read_bytes()
+                self.assertEqual(first, package().read_bytes())
+                with ZipFile(path) as archive:
+                    self.assertIsNone(archive.testzip())
+                    self.assertEqual(len(archive.namelist()), 10 + (edition == "claude-code"))
+                    for member in archive.namelist():
+                        self.assertEqual(archive.read(member), (folder / member).read_bytes())
+                    self.assertEqual("skills/manage-skills/SKILL.md" in archive.namelist(),
+                                     edition == "claude-code")
+                extra = folder / "unlisted.md"
+                extra.write_text("unlisted")
+                with self.assertRaises(ValueError):
+                    package()
+                extra.unlink()
+                link = folder / "linked"
+                link.symlink_to(root / "dist", target_is_directory=True)
+                with self.assertRaises(ValueError):
+                    package()
+                link.unlink()
+                server = folder / ".mcp.json"
+                config = json.loads(server.read_bytes())
+                config["mcpServers"]["picklerick"]["headers"] = {"X-Example": "extra"}
+                server.write_text(json.dumps(config))
+                with self.assertRaises(ValueError):
+                    package()
+                self.assertEqual(first, path.read_bytes())
 
     def test_registry_describes_only_the_hosted_account_endpoint(self):
         entry = json.loads((ROOT / "server.json").read_bytes())

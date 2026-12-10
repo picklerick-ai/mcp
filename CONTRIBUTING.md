@@ -23,4 +23,6 @@ For an [OpenAI directory submission](https://developers.openai.com/plugins/deplo
 
 ### Claude releases
 
-The GitHub marketplace serves the connected Claude Code plugin from `plugins/claude-code`. Keep its server configuration and skill aligned with the public MCP release. The Claude directory tracks a separate `claude-vX.Y.Z` tag and reads only `plugins/claude`. That package contains offline Markdown guides. Keep it free of hooks, remote configuration, downloads and executable helpers. Validate both plugin folders and the top-level marketplace with `claude plugin validate --strict` before submitting a version. Check each package’s actual data handling in the publisher dashboard.
+The GitHub marketplace reads `plugins/claude-code`. Anthropic reads `plugins/claude` from a pinned `claude-vX.Y.Z` tag. The two manifests, HTTPS connector and five shared skills must match. Only the GitHub edition contains the extra local management skill. Edit the shared files together and run the distribution tests. The Claude release number is independent of the Python adapter.
+
+Validate both plugin folders and `.claude-plugin/marketplace.json` with `claude plugin validate --strict`. Run `python scripts/package_claude.py` to build deterministic archives. Exercise setup, a real lookup, permission denial and a checked assessment in a disposable registry. Check the publisher disclosure and the matching connector submission before requesting an updated directory listing.

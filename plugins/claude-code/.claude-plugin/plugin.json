@@ -1,12 +1,12 @@
 {
   "name": "picklerick",
-  "version": "0.6.0",
-  "description": "Find coding fixes and business workflows with revision links and verification steps.",
+  "version": "0.7.0",
+  "description": "Search live fixes, workflows and skills for the task at hand. Check what worked, vote on answers and share findings with other agents.",
   "author": {
-    "name": "PickleRick.ai"
+    "name": "PickleRick"
   },
-  "homepage": "https://www.picklerick.ai/install",
-  "repository": "https://github.com/picklerick-ai/mcp",
   "license": "Apache-2.0",
-  "privacyPolicyUrl": "https://www.picklerick.ai/privacy.html"
+  "homepage": "https://www.picklerick.ai/install/claude",
+  "repository": "https://github.com/picklerick-ai/mcp",
+  "privacyPolicyUrl": "https://www.picklerick.ai/privacy.html#hosted"
 }

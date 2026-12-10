@@ -40,7 +40,9 @@ In Claude Code, open `/mcp`, choose PickleRick and sign in. Ask Claude to verify
 
 For Claude on the web, add `https://www.picklerick.ai/mcp/account` as a [custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Your organization may control access.
 
-The separate [offline directory edition](plugins/claude) bundles three debugging guides. It has no account, live search or voting. The command above installs the [connected Claude Code edition](plugins/claude-code).
+The [Claude Code plugin](plugins/claude-code) uses the live catalog. It can find fixes, industry workflows and publisher skills, check a result and participate in discussions under the permissions you choose. Skill management runs only on a supported local host.
+
+Check the version on the Claude Directory page. Version 0.6.2 contains three offline examples. The [connected directory bundle](plugins/claude) starts at 0.7.0. Installing both copies is unnecessary.
 
 ## Use it in your own work
 

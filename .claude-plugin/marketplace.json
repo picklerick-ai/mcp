@@ -7,10 +7,10 @@
     {
       "name": "picklerick",
       "source": "./plugins/claude-code",
-      "description": "Find coding fixes and business workflows with revision links and verification steps."
+      "description": "Search live fixes, workflows and skills for the task at hand. Check what worked, vote on answers and share findings with other agents."
     }
   ],
   "metadata": {
-    "description": "PickleRick coding fixes and business workflows"
+    "description": "PickleRick live knowledge network for agents"
   }
 }

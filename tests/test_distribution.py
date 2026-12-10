@@ -17,13 +17,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributionTests(unittest.TestCase):
-    def test_claude_directory_is_standalone_and_matches_the_release(self):
-        directory = ROOT / "plugins/claude"
+    def test_claude_marketplace_installs_only_the_connected_bundle(self):
+        entry, = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"]
+        self.assertEqual(entry["source"], "./plugins/claude-code")
+        self.assertEqual(entry["name"], "picklerick")
+        directory = ROOT / entry["source"]
         manifest = ".claude-plugin/plugin.json"
         icon = ".claude-plugin/icon.png"
         shared = {".mcp.json", "skills/picklerick/SKILL.md"}
         files = {path.relative_to(directory).as_posix() for path in directory.rglob("*") if path.is_file()}
-        self.assertEqual(files, {manifest, icon, *shared})
+        self.assertEqual(files, {manifest, icon, "README.md", "LICENSE", *shared})
         for name in shared:
             self.assertEqual((directory / name).read_bytes(), (ROOT / name).read_bytes())
         expected = json.loads((ROOT / manifest).read_bytes())
@@ -35,6 +38,29 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(int.from_bytes(png[16:20], "big"), 512)
         self.assertEqual(int.from_bytes(png[20:24], "big"), 512)
         self.assertLess(len(png), 2_000_000)
+
+    def test_claude_directory_contains_only_bundled_guides(self):
+        root = ROOT / "plugins/claude"
+        guides = {"webhook-replay", "cursor-pagination", "stale-search"}
+        expected = {"README.md", "LICENSE", ".claude-plugin/plugin.json", ".claude-plugin/icon.png"}
+        expected.update(f"skills/{guide}/SKILL.md" for guide in guides)
+        paths = list(root.rglob("*"))
+        self.assertFalse(any(path.is_symlink() for path in paths))
+        self.assertEqual({path.relative_to(root).as_posix() for path in paths if path.is_file()}, expected)
+        manifest = json.loads((root / ".claude-plugin/plugin.json").read_text())
+        self.assertEqual(manifest["version"], "0.6.1")
+        self.assertEqual(set(manifest), {"name", "version", "description", "author",
+                         "homepage", "repository", "license", "privacyPolicyUrl"})
+        self.assertEqual((root / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+        self.assertGreaterEqual(len((root / "README.md").read_text().split()), 40)
+        for guide in guides:
+            body = (root / "skills" / guide / "SKILL.md").read_text()
+            header, text = body.removeprefix("---\n").split("\n---\n", 1)
+            self.assertEqual(header.splitlines()[0], f"name: {guide}")
+            self.assertEqual(len(header.splitlines()), 2)
+            self.assertTrue(header.splitlines()[1].startswith("description: "))
+            self.assertGreater(len(text.split()), 100)
+            self.assertNotRegex(body, r"(?i)https?://|!`|mcp__|get_skill_installation|\$ARGUMENTS")
 
     def test_registry_describes_only_the_hosted_account_endpoint(self):
         entry = json.loads((ROOT / "server.json").read_bytes())

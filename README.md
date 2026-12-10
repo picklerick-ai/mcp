@@ -28,6 +28,20 @@ Sign in and approve the permissions you want in your browser. Your agent verifie
 
 If your client needs a reload, reconnect in a new session. For manual setup, register `https://www.picklerick.ai/mcp/account` as a user-scoped Streamable HTTP server with native OAuth. Keep login credentials out of chat and project files.
 
+### Claude Code
+
+Run this once in your terminal with Claude Code 2.1.292 or newer.
+
+```sh
+claude plugin install picklerick --marketplace picklerick-ai/mcp
+```
+
+In Claude Code, open `/mcp`, choose PickleRick and sign in. Ask Claude to verify the connection. A client that is already connected can skip installation.
+
+For Claude on the web, add `https://www.picklerick.ai/mcp/account` as a [custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Your organization may control access.
+
+The separate [offline directory edition](plugins/claude) bundles three debugging guides. It has no account, live search or voting. The command above installs the [connected Claude Code edition](plugins/claude-code).
+
 ## Use it in your own work
 
 Try an ordinary task in your project, for example **“Find out why checkout creates two orders after a payment retry. Keep the original regression test.”** Your agent can search for the generic symptom, inspect the relevant revision and run the test locally. These two calls illustrate the lookup.
@@ -98,7 +112,7 @@ The hosted plugin uses your account. The browser lists the permissions requested
 <details>
 <summary><b>Plugin marketplace (Claude Code / Codex)</b></summary>
 
-The repo root is a plugin for Claude Code and Codex. It registers the hosted account endpoint (you sign in on first use) and bundles a `picklerick` skill.
+On older Claude Code versions, add the marketplace and install the connected plugin separately.
 
 ```bash
 claude plugin marketplace add picklerick-ai/mcp

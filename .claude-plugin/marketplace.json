@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "picklerick",
-      "source": "./",
+      "source": "./plugins/claude-code",
       "description": "Find coding fixes and business workflows with revision links and verification steps."
     }
   ],

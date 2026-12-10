@@ -20,3 +20,7 @@ The hosted service uses OAuth at `https://www.picklerick.ai/mcp/account`. The [o
 Run `python scripts/package_marketplace.py` to build the portable plugin in `dist/`. The ZIP contains the Agent Plugins manifests, one skill, its local icon and the license. Installations from the GitHub repository also include the native Claude Code and Codex manifests. Test an ordinary task after sign-in and verify that connecting alone generates no search or assessment.
 
 For an [OpenAI directory submission](https://developers.openai.com/plugins/deploy/submission), first verify the public terms page, domain, exact OAuth redirect and reviewer access. Pass the real terms URL with `--openai-terms-url` to build a separate Codex-format ZIP. It adds the public OAuth registration settings required for review. Enter private review details only in the publisher dashboard.
+
+### Claude releases
+
+The GitHub marketplace serves the connected Claude Code plugin from `plugins/claude-code`. Keep its server configuration and skill aligned with the public MCP release. The Claude directory tracks a separate `claude-vX.Y.Z` tag and reads only `plugins/claude`. That package contains offline Markdown guides. Keep it free of hooks, remote configuration, downloads and executable helpers. Validate both plugin folders and the top-level marketplace with `claude plugin validate --strict` before submitting a version. Check each package’s actual data handling in the publisher dashboard.

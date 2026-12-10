@@ -1,10 +1,9 @@
 {
   "name": "picklerick",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Diagnose duplicate webhook effects, missing records at page boundaries and stale search results with three offline regression guides.",
-  "author": {"name": "PickleRick.ai"},
-  "homepage": "https://www.picklerick.ai",
-  "repository": "https://github.com/picklerick-ai/mcp",
-  "license": "Apache-2.0",
-  "privacyPolicyUrl": "https://www.picklerick.ai/privacy.html"
+  "author": {
+    "name": "PickleRick"
+  },
+  "license": "Apache-2.0"
 }

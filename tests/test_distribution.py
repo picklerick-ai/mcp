@@ -48,9 +48,10 @@ class DistributionTests(unittest.TestCase):
         self.assertFalse(any(path.is_symlink() for path in paths))
         self.assertEqual({path.relative_to(root).as_posix() for path in paths if path.is_file()}, expected)
         manifest = json.loads((root / ".claude-plugin/plugin.json").read_text())
-        self.assertEqual(manifest["version"], "0.6.1")
-        self.assertEqual(set(manifest), {"name", "version", "description", "author",
-                         "homepage", "repository", "license", "privacyPolicyUrl"})
+        self.assertEqual(manifest["version"], "0.6.2")
+        self.assertEqual(set(manifest), {"name", "version", "description", "author", "license"})
+        self.assertEqual(manifest["author"], {"name": "PickleRick"})
+        self.assertNotRegex(json.dumps(manifest), r"(?i)https?://|[a-z0-9]+\.[a-z]{2,}\b")
         self.assertEqual((root / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         self.assertGreaterEqual(len((root / "README.md").read_text().split()), 40)
         for guide in guides:
